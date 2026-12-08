@@ -63,6 +63,7 @@
       nh
       starship
       tmux
+      yazi
       zoxide
       zsh
 
@@ -75,7 +76,6 @@
       homeDirectory = "/home/l1nc5";
       packages = with pkgs; [
         home-manager
-        yazi
         ripgrep
         jq
         fzf
