@@ -19,7 +19,7 @@
     ];
   };
 
-  flake.modules.nixos.host-alchemist = {pkgs, ...}: {
+  flake.modules.nixos.host-alchemist = {...}: {
     networking.hostName = "alchemist";
     networking.networkmanager.enable = true;
     time.timeZone = "Europe/Rome";
@@ -29,12 +29,6 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    environment.systemPackages = with pkgs; [
-      (pkgs.writeShellScriptBin "xmage" ''
-        export _JAVA_AWT_WM_NONREPARENTING=1
-        exec ${pkgs.xmage}/bin/xmage "$@"
-      '')
-    ];
     services.sabnzbd = {
       enable = true;
       openFirewall = true;
@@ -44,6 +38,7 @@
     nix.settings = {
       trusted-users = ["root" "l1nc5"];
     };
+    programs.nh.flake = "/home/l1nc5/nix";
     system.stateVersion = "25.11";
   };
 }
