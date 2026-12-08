@@ -1,11 +1,9 @@
 {
-  flake.modules.homeManager.nh =
-    { ... }:
-    {
-      programs = {
-        nh = {
-          enable = true;
-        };
+  flake.modules.homeManager.nh = {...}: {
+    programs = {
+      nh = {
+        enable = true;
       };
     };
+  };
 }

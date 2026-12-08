@@ -1,12 +1,10 @@
 {
-  flake.modules.homeManager.starship =
-    { ... }:
-    {
-      programs.starship = {
-        enable = true;
-        settings = {
-          add_newline = true;
-        };
+  flake.modules.homeManager.starship = {...}: {
+    programs.starship = {
+      enable = true;
+      settings = {
+        add_newline = true;
       };
     };
+  };
 }

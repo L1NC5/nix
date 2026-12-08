@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   config.vim = {
     options = {
       autoindent = true;

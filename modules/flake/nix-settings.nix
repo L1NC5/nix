@@ -1,5 +1,4 @@
-{ lib, ... }:
-let
+{lib, ...}: let
   nixBaseConfig = {
     optimise.automatic = lib.mkDefault true;
 
@@ -35,8 +34,7 @@ let
       ];
     };
   };
-in
-{
+in {
   flake.modules = {
     nixos.nix-settings = {
       nix = nixBaseConfig;

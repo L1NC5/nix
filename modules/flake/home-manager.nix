@@ -2,11 +2,9 @@
   inputs,
   lib,
   ...
-}:
-{
+}: {
   flake.modules = {
     homeManager.home-base = {
-
     };
     nixos.home-base = {
       imports = [
@@ -16,7 +14,7 @@
       home-manager = {
         useGlobalPkgs = lib.mkDefault true;
         useUserPackages = lib.mkDefault true;
-        extraSpecialArgs = { inherit inputs; };
+        extraSpecialArgs = {inherit inputs;};
         backupFileExtension = ".bak";
       };
     };

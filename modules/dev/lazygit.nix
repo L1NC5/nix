@@ -1,9 +1,7 @@
 {
-  flake.modules.homeManager.lazygit =
-    { ... }:
-    {
-      programs.lazygit = {
-        enable = true;
-      };
+  flake.modules.homeManager.lazygit = {...}: {
+    programs.lazygit = {
+      enable = true;
     };
+  };
 }

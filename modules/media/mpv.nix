@@ -1,9 +1,7 @@
 {
-  flake.modules.homeManager.mpv =
-    { ... }:
-    {
-      programs.mpv = {
-        enable = true;
-      };
+  flake.modules.homeManager.mpv = {...}: {
+    programs.mpv = {
+      enable = true;
     };
+  };
 }

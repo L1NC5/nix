@@ -1,17 +1,15 @@
 {
-  flake.modules.homeManager.zoxide =
-    { ... }:
-    {
-      programs = {
-        zoxide = {
-          enable = true;
-          enableZshIntegration = true;
-        };
-        zsh = {
-          shellAliases = {
-            cd = "z";
-          };
+  flake.modules.homeManager.zoxide = {...}: {
+    programs = {
+      zoxide = {
+        enable = true;
+        enableZshIntegration = true;
+      };
+      zsh = {
+        shellAliases = {
+          cd = "z";
         };
       };
     };
+  };
 }

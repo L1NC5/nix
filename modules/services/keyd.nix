@@ -1,9 +1,7 @@
 {
-  flake.modules.nixos.keyd =
-    { ... }:
-    {
-      services.keyd = {
-        enable = true;
-      };
+  flake.modules.nixos.keyd = {...}: {
+    services.keyd = {
+      enable = true;
     };
+  };
 }
