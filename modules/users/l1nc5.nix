@@ -59,7 +59,6 @@
       direnv
       eza
       fastfetch
-      gh-dash
       ghostty
       nh
       starship

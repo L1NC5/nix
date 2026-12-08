@@ -10,7 +10,6 @@
         lazygit
        	nh
         starship
-        tmux
         zsh
         zoxide
       ];
