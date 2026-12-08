@@ -99,6 +99,7 @@
           };
         };
       };
+      nh.flake = "/home/l1nc5/nix";
     };
   };
 }

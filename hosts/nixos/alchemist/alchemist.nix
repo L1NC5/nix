@@ -38,7 +38,6 @@
     nix.settings = {
       trusted-users = ["root" "l1nc5"];
     };
-    programs.nh.flake = "/home/l1nc5/nix";
     system.stateVersion = "25.11";
   };
 }
