@@ -31,7 +31,7 @@
         settings = {
           user = {
             name = "Federico Barbieri";
-            email = "federico.barbieri@dedagroup.it";
+            email = "federico.barbieri@deda.com";
           };
         };
       };
