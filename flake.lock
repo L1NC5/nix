@@ -326,11 +326,11 @@
         "nvf": "nvf"
       },
       "locked": {
-        "lastModified": 1796771755,
-        "narHash": "sha256-lChI0H9o+o1wv5Qq/7zxDb55DJtU6Zu/oaUGjDYGBNY=",
+        "lastModified": 1796779759,
+        "narHash": "sha256-9naY5V5EeEHUFr8q3ex3mbML6Tu6/qdUowa1Yb120fM=",
         "owner": "L1NC5",
         "repo": "scribe",
-        "rev": "c4c0afe34e0eb51f6d4602a04f61a11a838fe881",
+        "rev": "4640d2f4a30d3ceca0298782f10ac5985d0e10ee",
         "type": "github"
       },
       "original": {
