@@ -1,12 +1,13 @@
 {inputs, ...}: {
   flake.modules.homeManager.deda = {pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
+      atuin
       bat
       eza
       fastfetch
       lazygit
       nh
-      starship
+      scribe
       zsh
       zoxide
     ];
