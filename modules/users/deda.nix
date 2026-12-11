@@ -3,6 +3,7 @@
     imports = with inputs.self.modules.homeManager; [
       atuin
       bat
+      delta
       eza
       fastfetch
       lazygit
