@@ -55,17 +55,9 @@
       mpv
 
       # cli
-      bat
-      direnv
-      eza
-      fastfetch
+      cli
       ghostty
       nh
-      starship
-      tmux
-      yazi
-      zoxide
-      zsh
 
       # Themes
       recursive
