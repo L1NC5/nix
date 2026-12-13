@@ -1,11 +1,11 @@
 {
-  flake.modules.homeManager.tmux = {pkgs, ...}: let
-    popupBind = key: w: h: cmd: ''
-      bind ${key} display-popup -d "#{pane_current_path}" -w ${w} -h ${h} -E "${cmd}"
-    '';
-  in {
+  flake.modules.homeManager.tmux = {
+    lib,
+    pkgs,
+    ...
+  }: {
     programs.tmux = {
-      enable = true;
+      enable = lib.mkDefault true;
       keyMode = "emacs";
       mouse = true;
       prefix = "C-a";
@@ -16,10 +16,6 @@
       baseIndex = 1;
       focusEvents = true;
       extraConfig = ''
-        ${popupBind "C-y" "80%" "80%" "${pkgs.lazygit}/bin/lazygit"}
-        ${popupBind "C-g" "80%" "80%" "${pkgs.lazydocker}/bin/lazydocker"}
-        ${popupBind "C-f" "90%" "90%" "${pkgs.yazi}/bin/yazi"}
-
         set -g status-position top
         set -g allow-passthrough on
         set -as terminal-features ',xterm-kitty:RGB'

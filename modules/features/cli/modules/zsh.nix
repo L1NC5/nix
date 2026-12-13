@@ -1,7 +1,7 @@
 {
-  flake.modules.homeManager.zsh = {pkgs, ...}: {
+  flake.modules.homeManager.zsh = {lib, pkgs, ...}: {
     programs.zsh = {
-      enable = true;
+      enable = lib.mkDefault true;
       enableCompletion = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;

@@ -1,7 +1,7 @@
 {
-  flake.modules.homeManager.ghostty = {...}: {
+  flake.modules.homeManager.ghostty = {lib, ...}: {
     programs.ghostty = {
-      enable = true;
+      enable = lib.mkDefault true;
       enableZshIntegration = true;
       installVimSyntax = true;
       settings = {

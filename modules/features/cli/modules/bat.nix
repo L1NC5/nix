@@ -1,7 +1,7 @@
 {
-  flake.modules.homeManager.bat = {...}: {
+  flake.modules.homeManager.bat = {lib, ...}: {
     programs.bat = {
-      enable = true;
+      enable = lib.mkDefault true;
     };
   };
 }

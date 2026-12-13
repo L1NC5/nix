@@ -1,10 +1,8 @@
 {
-  flake.modules.homeManager.zellij = {...}: {
+  flake.modules.homeManager.zellij = {lib, ...}: {
     programs = {
       zellij = {
-        enable = true;
-        enableZshIntegration = true;
-        attachExistingSession = true;
+        enable = lib.mkDefault true;
         settings = {
           show_startup_tips = false;
           theme = "vague";

@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.eza = {...}: {
+  flake.modules.homeManager.eza = {lib, ...}: {
     programs = {
       eza = {
-        enable = true;
+        enable = lib.mkDefault true;
         icons = "always";
         theme = "rose-pine";
         extraOptions = [

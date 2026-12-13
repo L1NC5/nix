@@ -1,7 +1,7 @@
 {
-  flake.modules.homeManager.fastfetch = {
+  flake.modules.homeManager.fastfetch = {lib, ...}: {
     programs.fastfetch = {
-      enable = true;
+      enable = lib.mkDefault true;
       settings = {
         modules = [
           "title"

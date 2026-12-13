@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.zoxide = {...}: {
+  flake.modules.homeManager.zoxide = {lib, ...}: {
     programs = {
       zoxide = {
-        enable = true;
+        enable = lib.mkDefault true;
         enableZshIntegration = true;
       };
       zsh = {

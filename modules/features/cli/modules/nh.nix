@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.nh = {...}: {
+  flake.modules.homeManager.nh = {lib, ...}: {
     programs = {
       nh = {
-        enable = true;
+        enable = lib.mkDefault true;
       };
     };
   };

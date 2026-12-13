@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.direnv = {...}: {
+  flake.modules.homeManager.direnv = {lib, ...}: {
     programs = {
       direnv = {
-        enable = true;
+        enable = lib.mkDefault true;
         enableZshIntegration = true;
         nix-direnv.enable = true;
         silent = true;

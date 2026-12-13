@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.delta = { ... }: {
+  flake.modules.homeManager.delta = {lib, ...}: {
     programs = {
       delta = {
-        enable = true;
+        enable = lib.mkDefault true;
         enableGitIntegration = true;
         options = {
           syntax-theme = "zenburn";

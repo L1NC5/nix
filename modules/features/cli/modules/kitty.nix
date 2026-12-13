@@ -1,7 +1,7 @@
 {
-  flake.modules.homeManager.kitty = {...}: {
+  flake.modules.homeManager.kitty = {lib, ...}: {
     programs.kitty = {
-      enable = true;
+      enable = lib.mkDefault true;
       settings = {
         draw_minimal_borders = "yes";
         window_margin_width = 6;
