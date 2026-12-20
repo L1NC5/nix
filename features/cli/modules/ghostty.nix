@@ -7,8 +7,8 @@
       settings = {
         background-opacity = "0.9";
         background-blur = true;
-        font-family = "Rec Mono Semicasual";
-        theme = "Vague";
+        font-family = "Rec Mono Linear";
+        theme = "Zenbones Dark";
       };
     };
   };
