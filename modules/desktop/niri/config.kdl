@@ -30,7 +30,7 @@ output "eDP-1" {
 // https://yalter.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 6
+    gaps 8
     center-focused-column "never"
     preset-column-widths {
         proportion 0.33333
@@ -42,9 +42,9 @@ layout {
     default-column-width { proportion 0.5; }
     focus-ring {
         // off
-        width 1
-        active-color "#aeaed1"
-        inactive-color "#606079"
+        width 2
+        active-color "6099C0"
+        inactive-color "3A3532"
     }
     border {
         off
@@ -106,7 +106,7 @@ window-rule {
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
-    geometry-corner-radius 6
+    // geometry-corner-radius 6
     clip-to-geometry true
 }
 
