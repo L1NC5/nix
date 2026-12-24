@@ -43,7 +43,6 @@
   flake.modules.homeManager.l1nc5 = {pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
       # Dev
-      lazygit
       scribe
       zed
 
@@ -56,7 +55,6 @@
 
       # cli
       cli
-      ghostty
       nh
 
       # Themes

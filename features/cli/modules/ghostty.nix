@@ -2,7 +2,6 @@
   flake.modules.homeManager.ghostty = {lib, ...}: {
     programs.ghostty = {
       enable = lib.mkDefault true;
-      enableZshIntegration = true;
       installVimSyntax = true;
       settings = {
         background-opacity = "0.9";

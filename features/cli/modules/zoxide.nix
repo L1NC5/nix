@@ -3,7 +3,6 @@
     programs = {
       zoxide = {
         enable = lib.mkDefault true;
-        enableZshIntegration = true;
       };
       zsh = {
         shellAliases = {

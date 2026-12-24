@@ -1,17 +1,18 @@
 {inputs, ...}: {
   flake.modules.homeManager.deda = {pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
-      atuin
-      bat
-      delta
-      eza
-      fastfetch
-      lazygit
+      cli
       nh
       scribe
-      zsh
-      zoxide
     ];
+
+    cli = {
+      fileManager.enable = false;
+      multiplexer = "none";
+      direnv.enable = false;
+      ghostty.enable = false;
+      kitty.enable = false;
+    };
 
     home = {
       username = "deda";
