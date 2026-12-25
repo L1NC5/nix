@@ -1,7 +1,11 @@
 {
-  flake.modules.homeManager.kitty = {lib, ...}: {
+  flake.modules.homeManager.kitty = {lib, pkgs, ...}: {
     programs.kitty = {
       enable = lib.mkDefault true;
+      font = {
+        name = "IBM Plex Mono";
+        package = pkgs.ibm-plex;
+      };
       settings = {
         draw_minimal_borders = "yes";
         window_margin_width = 6;
