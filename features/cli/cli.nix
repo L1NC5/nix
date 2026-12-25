@@ -25,11 +25,7 @@ in
       history.enable = mkEnable "Advanced history";
       navigation.enable = mkEnable "Advanced navigation";
 
-      multiplexer = nixLib.mkOption {
-        type = nixLib.types.enum ["none" "tmux"];
-        default = "tmux";
-        description = "Terminal multiplexer to enable";
-      };
+      multiplexer.enable = mkEnable "Terminal multiplexer";
 
       bat.enable = mkEnable "Bat";
       direnv.enable = mkEnable "Direnv";
@@ -56,7 +52,7 @@ in
 
         atuin = cfg.history.enable;
 
-        tmux = cfg.multiplexer == "tmux";
+        tmux = cfg.multiplexer.enable;
 
         eza = cfg.navigation.enable;
         zoxide = cfg.navigation.enable;

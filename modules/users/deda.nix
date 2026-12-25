@@ -8,7 +8,7 @@
 
     cli = {
       fileManager.enable = false;
-      multiplexer = "none";
+      multiplexer.enable = false;
       direnv.enable = false;
       ghostty.enable = false;
       kitty.enable = false;
