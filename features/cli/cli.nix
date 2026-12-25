@@ -33,6 +33,8 @@ in
       ghostty.enable = mkEnable "Ghostty";
       # Disabled by default: enable explicitly with `cli.kitty.enable = true`.
       kitty.enable = nixLib.mkEnableOption "Kitty";
+      # Disabled by default: enable explicitly with `cli.opencode.enable = true`.
+      opencode.enable = nixLib.mkEnableOption "OpenCode";
     };
 
     classes.homeManager = {
@@ -62,6 +64,7 @@ in
         fastfetch = cfg.fastfetch.enable;
         ghostty = cfg.ghostty.enable;
         kitty = cfg.kitty.enable;
+        opencode = cfg.opencode.enable;
       };
     };
   }

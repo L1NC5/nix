@@ -20,6 +20,7 @@
   };
 
   flake.modules.nixos.host-alchemist = {...}: {
+    home-manager.users.l1nc5.cli.opencode.enable = true;
     networking.hostName = "alchemist";
     networking.networkmanager.enable = true;
     time.timeZone = "Europe/Rome";
