@@ -16,11 +16,6 @@
         nixos = {
           command = lib.getExe pkgs.mcp-nixos;
         };
-        github = {
-          command = lib.getExe pkgs.github-mcp-server;
-          args = ["stdio"];
-          env.GITHUB_PERSONAL_ACCESS_TOKEN = "{env:GITHUB_PERSONAL_ACCESS_TOKEN}";
-        };
       };
     };
   };
