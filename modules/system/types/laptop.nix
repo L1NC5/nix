@@ -6,6 +6,7 @@
       # Hardware
       bluetooth
       graphics
+      keyd
       laptop-lid
       power-management
 
