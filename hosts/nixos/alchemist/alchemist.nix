@@ -8,6 +8,7 @@
     modules = with self.modules.nixos; [
       # Global modules
       system-laptop
+      tailscale
       # Host specific modules
       hardware-alchemist
       host-alchemist

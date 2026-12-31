@@ -8,6 +8,7 @@
     modules = with self.modules.nixos; [
       system-server
       sops
+      tailscale
       server
       hardware-broodmother
       host-broodmother
