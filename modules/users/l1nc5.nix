@@ -54,6 +54,7 @@
 
       # cli
       cli
+      deploy-rs
       nh
 
       # Themes
