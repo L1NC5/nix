@@ -70,14 +70,14 @@
         fzf
         mtr
       ];
+      sessionVariables = {
+        EDITOR = "nvim";
+        VISUAL = "nvim";
+      };
       stateVersion = "25.11";
     };
 
     programs = {
-      bash = {
-        enable = true;
-        enableCompletion = true;
-      };
       git = {
         enable = true;
         settings = {

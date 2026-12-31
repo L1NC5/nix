@@ -1,0 +1,10 @@
+keys:
+  - &admin age1ntklvcmwf9myldsrqef4eu6p5vefuexa6f89c5f56xqjhxz9gcmqd0r820
+  - &broodmother age14yglg9dzqrc8tutth6tvjyxymgvf6smpanfnp3jwml3rpfyjeers7rqulc
+
+creation_rules:
+  - path_regex: secrets/broodmother\.yaml$
+    key_groups:
+      - age:
+          - *admin
+          - *broodmother

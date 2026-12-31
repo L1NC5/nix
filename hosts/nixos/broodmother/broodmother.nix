@@ -7,6 +7,7 @@
     specialArgs = {inherit inputs self;};
     modules = with self.modules.nixos; [
       system-server
+      sops
       server
       hardware-broodmother
       host-broodmother
@@ -15,10 +16,22 @@
     ];
   };
 
+  flake.deploy.nodes.broodmother = {
+    hostname = "192.168.0.69";
+    sshUser = "root";
+    profiles.system = {
+      user = "root";
+      path = inputs.deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.broodmother;
+    };
+    magicRollback = true;
+    autoRollback = true;
+  };
+
   flake.modules.nixos.host-broodmother = {pkgs, ...}: let
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH95oGkrUxE8tF6EZ/CuuXcKMvPezEWf4xf4mrbjWFlC barbieri.federico96@gmail.com";
   in {
     networking.hostName = "broodmother";
+    sops.defaultSopsFile = "${self}/secrets/broodmother.yaml";
     networking.useNetworkd = true;
     networking.useDHCP = false;
 
