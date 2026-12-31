@@ -7,6 +7,7 @@
     specialArgs = {inherit inputs self;};
     modules = with self.modules.nixos; [
       system-server
+      server
       hardware-broodmother
       host-broodmother
       disko-broodmother
