@@ -49,8 +49,6 @@
       interface = "enp14s0";
     };
 
-    systemd.network.networks."40-enp14s0".dns = ["1.1.1.1" "1.0.0.1"];
-
     time.timeZone = "Europe/Rome";
     i18n.defaultLocale = "en_US.UTF-8";
     nixpkgs.config.allowUnfree = true;

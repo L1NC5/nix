@@ -15,48 +15,42 @@
       "lidarr/password" = {};
       "prowlarr/api_key" = {};
       "prowlarr/password" = {};
-      "indexer-api-keys/DrunkenSlug" = {};
-      "indexer-api-keys/NZBFinder" = {};
-      "indexer-api-keys/NzbPlanet" = {};
+      "indexer-api-keys/NinjaCentral" = {};
       "jellyfin/api_key" = {};
-      "jellyfin/alice_password" = {};
+      "jellyfin/ilGonfio" = {};
       "seerr/api_key" = {};
-      "wireguard/conf" = {};
+      # "wireguard/conf" = {};
       "sabnzbd/api_key" = {};
       "sabnzbd/nzb_key" = {};
       "sabnzbd/username" = {};
       "sabnzbd/password" = {};
-      "usenet/eweka/username" = {};
-      "usenet/eweka/password" = {};
-      "usenet/newsgroupdirect/username" = {};
-      "usenet/newsgroupdirect/password" = {};
-      "navidrome/password" = {};
-      "pinchflat/env" = {}; # SECRET_KEY_BASE=<openssl rand -hex 64>
+      "usenet/easynews/username" = {};
+      "usenet/easynews/password" = {};
     };
 
     # SABnzbd needs unrar, which is unfree
     nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["unrar"];
 
+    # Caddy (the nixflix reverse proxy) listens on 0.0.0.0:80; the service
+    # backends stay on 127.0.0.1. Do not port-forward 80 on the router until
+    # the public ingress with Authelia/allowlists is in place.
+    networking.firewall.allowedTCPPorts = [80];
+
     nixflix = {
       enable = lib.mkDefault true;
       mediaDir = "/data/media";
       stateDir = "/data/.state";
-      mediaUsers = ["myuser"];
+      mediaUsers = ["melpomene"];
 
       theme = {
         enable = true;
         name = "catppuccin-mocha";
       };
 
-      # Reverse proxy (choose nginx or caddy, not both)
-      nginx = {
+      caddy = {
         enable = true;
-        addHostsEntries = true; # Disable this if you have your own DNS configuration
+        addHostsEntries = true;
       };
-      # caddy = {
-      #   enable = true;
-      #   addHostsEntries = true;
-      # };
 
       postgres.enable = true;
 
@@ -96,16 +90,8 @@
           hostConfig.password._secret = config.sops.secrets."prowlarr/password".path;
           indexers = [
             {
-              name = "DrunkenSlug";
-              apiKey._secret = config.sops.secrets."indexer-api-keys/DrunkenSlug".path;
-            }
-            {
-              name = "NZBFinder";
-              apiKey._secret = config.sops.secrets."indexer-api-keys/NZBFinder".path;
-            }
-            {
-              name = "NzbPlanet";
-              apiKey._secret = config.sops.secrets."indexer-api-keys/NzbPlanet".path;
+              name = "NinjaCentral";
+              apiKey._secret = config.sops.secrets."indexer-api-keys/NinjaCentral".path;
             }
           ];
         };
@@ -124,27 +110,15 @@
 
           servers = [
             {
-              name = "Eweka";
-              host = "sslreader.eweka.nl";
+              name = "EasyNews";
+              host = "news.easynews.com";
               port = 563;
-              username._secret = config.sops.secrets."usenet/eweka/username".path;
-              password._secret = config.sops.secrets."usenet/eweka/password".path;
+              username._secret = config.sops.secrets."usenet/easynews/username".path;
+              password._secret = config.sops.secrets."usenet/easynews/password".path;
               connections = 20;
               ssl = true;
               priority = 0;
-              retention = 3000;
-            }
-            {
-              name = "NewsgroupDirect";
-              host = "news.newsgroupdirect.com";
-              port = 563;
-              username._secret = config.sops.secrets."usenet/newsgroupdirect/username".path;
-              password._secret = config.sops.secrets."usenet/newsgroupdirect/password".path;
-              connections = 10;
-              ssl = true;
-              priority = 1;
-              optional = true;
-              backup = true;
+              retention = 6000;
             }
           ];
         };
@@ -157,7 +131,7 @@
           admin = {
             mutable = false;
             policy.isAdministrator = true;
-            password._secret = config.sops.secrets."jellyfin/alice_password".path;
+            password._secret = config.sops.secrets."jellyfin/ilGonfio".path;
           };
         };
       };
@@ -167,31 +141,31 @@
         apiKey._secret = config.sops.secrets."seerr/api_key".path;
       };
 
-      navidrome = {
-        enable = true;
-        users = {
-          "Alice" = {
-            # name displayed in the UI
-            userName = "alice"; # username used to login
-            isAdmin = true;
-            password._secret = config.sops.secrets."navidrome/password".path;
-          };
-        };
-        settings = {
-          MusicFolder = "/data/media/music";
-        };
-      };
+      # navidrome = {
+      #   enable = true;
+      #   users = {
+      #     "Alice" = {
+      #       # name displayed in the UI
+      #       userName = "alice"; # username used to login
+      #       isAdmin = true;
+      #       password._secret = config.sops.secrets."navidrome/password".path;
+      #     };
+      #   };
+      #   settings = {
+      #     MusicFolder = "/data/media/music";
+      #   };
+      # };
 
-      pinchflat = {
-        enable = true;
-        secretsFile = config.sops.secrets."pinchflat/env".path;
-      };
+      # pinchflat = {
+      #   enable = true;
+      #   secretsFile = config.sops.secrets."pinchflat/env".path;
+      # };
 
-      vpn = {
-        enable = true;
-        wgConfFile = config.sops.secrets."wireguard/conf".path;
-        allowedIngress = ["192.168.1.0/24"];
-      };
+      # vpn = {
+      #   enable = true;
+      #   wgConfFile = config.sops.secrets."wireguard/conf".path;
+      #   allowedIngress = ["192.168.1.0/24"];
+      # };
     };
   };
 }
