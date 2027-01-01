@@ -4,6 +4,7 @@
       system-core
       tailscale
       streaming
+      pihole
     ];
 
     services = {
@@ -16,7 +17,10 @@
           PermitRootLogin = "prohibit-password";
         };
       };
-      resolved.enable = true;
+
+      # Keep the host resolver on the local Pi-hole instead of letting
+      # Tailscale replace /etc/resolv.conf with MagicDNS.
+      tailscale.extraSetFlags = ["--accept-dns=false"];
     };
 
     environment.enableAllTerminfo = true;

@@ -11,8 +11,8 @@
       "sonarr/password" = {};
       "radarr/api_key" = {};
       "radarr/password" = {};
-      "lidarr/api_key" = {};
-      "lidarr/password" = {};
+      # "lidarr/api_key" = {};
+      # "lidarr/password" = {};
       "prowlarr/api_key" = {};
       "prowlarr/password" = {};
       "indexer-api-keys/NinjaCentral" = {};
@@ -49,6 +49,7 @@
 
       caddy = {
         enable = true;
+        domain = "gonf.io";
         addHostsEntries = true;
       };
 
@@ -75,13 +76,13 @@
         cleanupUnmanagedProfiles.enable = true;
       };
 
-      lidarr = {
-        enable = true;
-        config = {
-          apiKey._secret = config.sops.secrets."lidarr/api_key".path;
-          hostConfig.password._secret = config.sops.secrets."lidarr/password".path;
-        };
-      };
+      # lidarr = {
+      #   enable = true;
+      #   config = {
+      #     apiKey._secret = config.sops.secrets."lidarr/api_key".path;
+      #     hostConfig.password._secret = config.sops.secrets."lidarr/password".path;
+      #   };
+      # };
 
       prowlarr = {
         enable = true;
