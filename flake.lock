@@ -171,6 +171,22 @@
         "type": "github"
       }
     },
+    "mkdocs-catppuccin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767028711,
+        "narHash": "sha256-YVIZAtQT2B4Xs2sBaszvyyukm+1klCJdRpsc/BYV1gw=",
+        "owner": "ruslanlap",
+        "repo": "mkdocs-catppuccin",
+        "rev": "fd8ac6106b5b6d32922cd80cbc3d221622a17408",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ruslanlap",
+        "repo": "mkdocs-catppuccin",
+        "type": "github"
+      }
+    },
     "mnw": {
       "locked": {
         "lastModified": 1784154424,
@@ -183,6 +199,29 @@
       "original": {
         "owner": "Gerg-L",
         "repo": "mnw",
+        "type": "github"
+      }
+    },
+    "nixflix": {
+      "inputs": {
+        "mkdocs-catppuccin": "mkdocs-catppuccin",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": "treefmt-nix",
+        "vpn-confinement": "vpn-confinement"
+      },
+      "locked": {
+        "lastModified": 1798695441,
+        "narHash": "sha256-KadDmTKbc/Zwq5WmuHPP2Uil3iJhidgJLewtpe2YbnA=",
+        "owner": "kiriwalawren",
+        "repo": "nixflix",
+        "rev": "2bfd2611d2c0f274eb3179a2fbf1ea1b1c7e8cb3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kiriwalawren",
+        "repo": "nixflix",
         "type": "github"
       }
     },
@@ -322,26 +361,6 @@
         "type": "github"
       }
     },
-    "noctalia-greeter": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797738559,
-        "narHash": "sha256-8isCNPJ0qQ/cW0wmjmrKYrr8RJ7VVGfjDuafYDad7jQ=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia-greeter",
-        "rev": "2f6970713d29855a475afc2c8bf08bdaffe7288a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "noctalia-greeter",
-        "type": "github"
-      }
-    },
     "nvf": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -371,14 +390,13 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "nixflix": "nixflix",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-logseq": "nixpkgs-logseq",
         "noctalia": "noctalia",
-        "noctalia-greeter": "noctalia-greeter",
         "scribe": "scribe",
         "sops-nix": "sops-nix",
-        "vague-nvim": "vague-nvim",
         "zen-browser": "zen-browser"
       }
     },
@@ -436,6 +454,27 @@
         "type": "github"
       }
     },
+    "treefmt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixflix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
     "utils": {
       "inputs": {
         "systems": "systems"
@@ -454,19 +493,18 @@
         "type": "github"
       }
     },
-    "vague-nvim": {
-      "flake": false,
+    "vpn-confinement": {
       "locked": {
-        "lastModified": 1791455829,
-        "narHash": "sha256-9xA6I1PdUM0LNdrIrFaB+XNJFM0uJSvTb/HvDRyp42s=",
-        "owner": "vague-theme",
-        "repo": "vague.nvim",
-        "rev": "73f8aaa866bf3d14dd0b0ab9e48c11794c1cb7ab",
+        "lastModified": 1798381449,
+        "narHash": "sha256-LEaVLhtL3xaT/nM9/Lh0KbT+lPt9A+O5kTTr7htNh9Q=",
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
+        "rev": "f5f5e5419077ae6328fe269b3c69a5bee2da314f",
         "type": "github"
       },
       "original": {
-        "owner": "vague-theme",
-        "repo": "vague.nvim",
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
         "type": "github"
       }
     },

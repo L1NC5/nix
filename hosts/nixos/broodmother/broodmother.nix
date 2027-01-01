@@ -7,13 +7,7 @@
     specialArgs = {inherit inputs self;};
     modules = with self.modules.nixos; [
       system-server
-      sops
-      tailscale
-      server
-      hardware-broodmother
       host-broodmother
-      disko-broodmother
-      inputs.disko.nixosModules.disko
     ];
   };
 
@@ -31,6 +25,13 @@
   flake.modules.nixos.host-broodmother = {pkgs, ...}: let
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH95oGkrUxE8tF6EZ/CuuXcKMvPezEWf4xf4mrbjWFlC barbieri.federico96@gmail.com";
   in {
+    imports = with inputs.self.modules.nixos; [
+      hardware-broodmother
+      disko-broodmother
+      sops
+      inputs.disko.nixosModules.disko
+    ];
+
     networking.hostName = "broodmother";
     sops.defaultSopsFile = "${self}/secrets/broodmother.yaml";
     networking.useNetworkd = true;

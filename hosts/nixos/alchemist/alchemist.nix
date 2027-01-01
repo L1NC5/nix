@@ -6,22 +6,23 @@
   flake.nixosConfigurations.alchemist = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = {inherit inputs self;};
     modules = with self.modules.nixos; [
-      # Global modules
       system-laptop
-      tailscale
-      # Host specific modules
-      hardware-alchemist
       host-alchemist
-      alchemist-led
-      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-amd-gen2
-      # Home Manager
-      home-base
-      l1nc5
     ];
   };
 
   flake.modules.nixos.host-alchemist = {...}: {
-    home-manager.users.l1nc5.cli.opencode.enable = true;
+    imports = with inputs.self.modules.nixos; [
+      hardware-alchemist
+      alchemist-led
+      home-base
+      l1nc5
+      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-amd-gen2
+    ];
+
+    home-manager.users.l1nc5.imports = with inputs.self.modules.homeManager; [
+      opencode
+    ];
     networking.hostName = "alchemist";
     networking.networkmanager.enable = true;
     time.timeZone = "Europe/Rome";

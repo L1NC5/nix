@@ -1,18 +1,10 @@
 {inputs, ...}: {
   flake.modules.homeManager.deda = {pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
-      cli
+      cli-minimal
       nh
       scribe
     ];
-
-    cli = {
-      fileManager.enable = false;
-      multiplexer.enable = false;
-      direnv.enable = false;
-      ghostty.enable = false;
-      kitty.enable = false;
-    };
 
     home = {
       username = "deda";

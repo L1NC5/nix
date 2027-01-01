@@ -14,6 +14,7 @@
       plymouth
       gnome-keyring
       pipewire
+      tailscale
       sddm
 
       # Desktop

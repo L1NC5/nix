@@ -29,19 +29,16 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
+
+    nixflix = {
+      url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     scribe.url = "github:L1NC5/scribe";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    vague-nvim = {
-      url = "github:vague-theme/vague.nvim";
-      flake = false;
     };
     nixpkgs-logseq.url = "github:nixos/nixpkgs/7525d999cd850b9a488817abc89c75dc733acf17";
     deploy-rs = {
