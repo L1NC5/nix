@@ -49,7 +49,7 @@
 
       caddy = {
         enable = true;
-        domain = "gonf.io";
+        domain = "ilgonf.io";
         addHostsEntries = true;
       };
 
@@ -134,6 +134,13 @@
             policy.isAdministrator = true;
             password._secret = config.sops.secrets."jellyfin/ilGonfio".path;
           };
+        };
+
+        # Radarr/Sonarr's Jellyfin notifications route through Jellyfin's
+        # filesystem monitor, so it must be active for imports to show up.
+        libraries = {
+          Movies.enableRealtimeMonitor = true;
+          Shows.enableRealtimeMonitor = true;
         };
       };
 
